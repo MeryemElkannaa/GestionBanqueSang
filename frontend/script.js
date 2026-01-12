@@ -58,7 +58,6 @@ const ROLE_PERMISSIONS = {
     ],
 
     LOGISTICIEN: [
-        "transport:create",
         "transport:detail",
         "transport:update",
         "commande:detail"
