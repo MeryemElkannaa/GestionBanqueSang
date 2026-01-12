@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion – Banque de Sang</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+
+<form id="loginForm">
+    Email :
+    <input type="email" id="email" required><br><br>
+
+    Mot de passe :
+    <input type="password" id="mot_de_passe" required><br><br>
+
+    <button type="submit">Se connecter</button>
+</form>
+
+<p id="error" style="color:red;"></p>
+
+<script>
+    const apiBase = "http://localhost:3000";
+
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const data = {
+            email: document.getElementById("email").value,
+            password: document.getElementById("mot_de_passe").value 
+        };
+
+        fetch(`${apiBase}/auth`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(res => {
+            if (!res.ok) throw new Error("Identifiants incorrects");
+            return res.json();
+        })
+        .then(result => {
+            localStorage.setItem("token", result.token);
+
+            const roleNames = {
+                1: "ADMIN",
+                3: "INFIRMIER",
+                4: "TECHNICIEN",
+                2: "MEDECIN",
+                5: "LOGISTICIEN"
+            };
+
+            localStorage.setItem("roleName", roleNames[result.id_role] || "Non défini");
+            window.location.href = "index.html";
+        })
+        .catch(err => {
+            document.getElementById("error").textContent = err.message;
+        });
+
+    });
+</script>
+
+</body>
+</html>

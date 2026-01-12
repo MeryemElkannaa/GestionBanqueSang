@@ -1,0 +1,84 @@
+/* Style général de la page */
+body {
+    font-family: Arial, sans-serif;
+    background-image: url('images/fond.jpg'); /* Chemin de ton image */
+    background-size: cover;      /* L'image couvre tout le body */
+    background-position: center; /* Centrer l'image */
+    background-repeat: no-repeat;/* Pas de répétition */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+/* Conteneur du formulaire */
+form#loginForm {
+    background-color: rgb(176, 231, 255);
+    padding: 40px 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    width: 350px;
+    box-sizing: border-box;
+}
+
+
+
+/* Labels et inputs */
+#loginForm label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+#loginForm input[type="email"],
+#loginForm input[type="password"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+#loginForm input[type="email"]:focus,
+#loginForm input[type="password"]:focus {
+    border-color: #c00;
+    outline: none;
+}
+
+/* Bouton */
+#loginForm button {
+    width: 100%;
+    padding: 12px;
+    background-color: #c00;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#loginForm button:hover {
+    background-color: #a00;
+}
+
+/* Message d'erreur */
+#error {
+    text-align: center;
+    color: red;
+    margin-top: 15px;
+    font-weight: bold;
+}

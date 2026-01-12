@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Banque de Sang</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Banque de Sang</h1>
+<p>Rôle : <strong id="roleLabel"></strong></p>
+<button onclick="logout()">Déconnexion</button>
+
+<!-- ================= ADMIN ================= -->
+<section id="adminSection">
+    <h2>Donneurs</h2>
+    <button onclick="getDonneurs()"> Voir</button>
+    <button onclick="toggleForm('addDonneurForm')">+ Ajouter</button>
+
+    <div id="addDonneurForm" class="form-container">
+        <form onsubmit="submitAddDonneur(event)">
+            <label>Nom</label><input id="donneur_nom" required><br>
+            <label>Prénom</label><input id="donneur_prenom" required><br>
+            <label>Sexe</label>
+            <select id="donneur_sexe">
+                <option value="M">M</option>
+                <option value="F">F</option>
+            </select><br>
+            <label>Âge</label><input type="number" id="donneur_age" required><br>
+            <label>Groupe</label>
+            <select id="donneur_groupe" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select><br>
+            <label>Téléphone</label><input id="donneur_tel"><br>
+            <label>Adresse</label><input id="donneur_adresse"><br>
+            <label>Antécédents</label><input id="donneur_antecedents"><br>
+            <label>Dernière donation</label><input id="donneur_derniere_donation"><br>
+            <label>Date d'inscription</label><input id="donneur_date_inscription"><br>
+            <label>ID Admin</label><input type="number" id="donneur_admin" required><br>
+
+            <button type="submit">Enregistrer</button>
+            <button type="button" class="secondary" onclick="toggleForm('addDonneurForm')">Annuler</button>
+        </form>
+    </div>
+    <div id="updateDonneurForm" class="form-container">
+        <form onsubmit="submitUpdateDonneur(event)">
+            <input type="hidden" id="update_donneur_id">
+            <label>Nom</label><input id="update_donneur_nom" required><br>
+            <label>Prénom</label><input id="update_donneur_prenom" required><br>
+            <label>Sexe</label>
+            <select id="update_donneur_sexe">
+                <option value="M">M</option>
+                <option value="F">F</option>
+            </select><br>
+            <label>Âge</label><input type="number" id="update_donneur_age" min="18" max="120" required><br>
+            <label>Groupe</label>
+            <select id="update_donneur_groupe" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select><br>
+            <label>Téléphone</label><input id="update_donneur_tel"><br>
+            <label>Adresse</label><input id="update_donneur_adresse"><br>
+            <label>Antécédents</label><input id="update_donneur_antecedents"><br>
+            <label>Date d'inscription</label><input id="update_donneur_date_inscription"><br>
+            <label>Dernière donation</label><input id="update_donneur_derniere_donation"><br> 
+            <label>ID Admin</label><input type="number" id="update_donneur_admin" required><br> 
+
+            <button type="submit">Mettre à jour</button>
+            <button type="button" class="secondary" onclick="toggleForm('updateDonneurForm')">Annuler</button>
+        </form>
+    </div>
+    <ul id="donneursList"></ul>
+</section>
+
+<!-- ================= POCHES ================= -->
+<section id="pocheSection">
+    <h2>Poches de sang</h2>
+    <button onclick="getPoches()">Voir</button>
+    <div id="pocheAjout">
+    <button onclick="toggleForm('addPocheForm')">+ Ajouter</button>
+
+    <div id="addPocheForm" class="form-container">
+        <form onsubmit="submitAddPoche(event)">
+            <label>ID Donneur</label><input type="number" id="poche_donneur" required><br>
+            <label>ID Infirmier</label><input type="number" id="poche_infirmier" required><br>
+            <label>ID Technicien</label><input type="number" id="poche_technicien" required><br>
+            <label>ID Logisticien</label><input type="number" id="poche_logisticien" required><br>
+            <label>Date prélèvement</label><input id="poche_date_prelevement" required><br>
+            <label>Groupe</label>
+            <select id="poche_groupe" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select><br>
+            <label>Date d'expiration</label><input id="poche_date_expiration" required><br>
+            <label>Résultat test</label><input id="poche_test"><br>
+            <label>Numéro du stock</label><input type="number" id="poche_num_stock" required><br>
+            <button type="submit">Enregistrer</button>
+            <button type="button" class="secondary" onclick="toggleForm('addPocheForm')">Annuler</button>
+        </form>
+    </div>
+    </div>
+    <ul id="pochesList"></ul>
+    <div id="updatePocheForm" class="form-container">
+        <form onsubmit="submitUpdatePoche(event)">
+            <label>ID Poche</label><input type="number" id="update_poche_id" required><br>
+            <label>ID Donneur</label><input type="number" id="update_poche_donneur" required><br>
+            <label>ID Infirmier</label><input type="number" id="update_poche_infirmier" required><br>
+            <label>ID Technicien</label><input type="number" id="update_poche_technicien" required><br>
+            <label>ID Logisticien</label><input type="number" id="update_poche_logisticien" required><br>
+            <label>Date prélèvement</label><input id="update_poche_date_prelevement" required><br>
+            <label>Groupe</label>
+            <select id="update_poche_groupe" required>
+                <option>A+</option><option>A-</option>
+                <option>B+</option><option>B-</option>
+                <option>AB+</option><option>AB-</option>
+                <option>O+</option><option>O-</option>
+            </select><br>
+            <label>Date d'expiration</label><input id="update_poche_date_expiration" required><br>
+            <label>Résultat test</label><input id="update_poche_test"><br>
+            <label>Numéro du stock</label><input type="number" id="update_poche_num_stock" required><br>
+            <button type="submit">Mettre à jour</button>
+            <button type="button" class="secondary" onclick="toggleForm('updateDonneurForm')">Annuler</button>
+        </form>
+    </div>
+</section>
+
+<!-- ================= MEDECIN ================= -->
+<section id="medecinSection">
+    <h2>Suivi médical</h2>
+    <button onclick="getSuivi()">Voir</button>
+    <div id="suiviAjout">
+    <button onclick="toggleForm('addSuiviForm')">+ Ajouter</button>
+    <div id="addSuiviForm" class="form-container">
+        <form onsubmit="submitAddSuivi(event)">
+            <label>ID Donneur</label><input type="number" id="suivi_donneur" required><br>
+            <label>ID Medecin</label><input type="number" id="suivi_medecin" required><br>
+            <label>Date de consultation</label><input id="suivi_date_consultation" required><br>
+            <button type="submit">Enregistrer</button>
+            <button type="button" class="secondary" onclick="toggleForm('addSuiviForm')">Annuler</button>
+        </form>
+    </div>
+    </div>
+    <ul id="suiviList"></ul>
+    </section>
+</section>
+
+<!-- ================= STOCK ================= -->
+<section id="stockSection">
+    <h2>Stock</h2>
+    <button onclick="getStock()">Voir</button>
+    <ul id="stockList"></ul>
+</section>
+
+<!-- ================= LOGISTIQUE ================= -->
+<section id="logistiqueSection">
+    <h2>Logistique</h2>
+
+    <h3>Transports</h3>
+    <button onclick="getTransports()">Voir</button>
+    <div id="transportAjout">
+    <button onclick="toggleForm('addTransportForm')">+ Ajouter</button>
+        <div id="addTransportForm" class="form-container">
+            <form onsubmit="submitAddTransport(event)">
+                <label>Code transport</label><input id="code_transport"><br>
+                <label>Date départ</label><input id="transport_date_depart"><br>
+                <label>Date arrivée</label><input id="transport_date_arrivee"><br>
+                <label>Lieu départ</label><input id="transport_depart" required><br>
+                <label>Lieu destination</label><input id="transport_destination" required><br>
+                <button type="submit">Enregistrer</button>
+                <button type="button" class="secondary" onclick="toggleForm('addTransportForm')">Annuler</button>
+            </form>
+        </div>
+    </div>
+    <ul id="transportsList"></ul>
+    <section id="updateTransport">
+    <div id="updateTransportForm" class="form-container">
+        <form onsubmit="submitUpdateTransport(event)">
+            <label>Code transport</label><input type="number" id="update_transport_code" required><br>
+            <label>Date départ</label><input id="update_transport_date_depart" required><br>
+            <label>Date d'arrivée</label><input id="update_transport_date_arrivee" required><br>
+            <label>Lieu départ</label><input id="update_transport_lieu_depart" required><br>
+            <label>Lieu destination</label><input id="update_transport_lieu_destination" required><br>
+            <button type="submit">Mettre à jour</button>
+            <button type="button" class="secondary" onclick="toggleForm('updateTransportForm')">Annuler</button>
+        </form>
+    </div>
+    </section>
+    <h3>Commandes</h3>
+    <button onclick="getCommandes()">Voir</button>
+    <div id="commandeAjout">
+    <button onclick="toggleForm('addCommandeForm')">+ Ajouter</button>
+
+    <div id="addCommandeForm" class="form-container">
+    <form onsubmit="submitAddCommande(event)">
+         <label>ID Commande</label><input type="number" id="id_commande" required><br>
+        <label>ID Logisticien</label><input type="number" id="commande_logisticien" required><br>
+        <label>Hôpital</label><input id="commande_hopital" required><br>
+        <label>Groupe</label>
+        <select id="commande_type" required>
+            <option>A+</option><option>A-</option>
+            <option>B+</option><option>B-</option>
+            <option>AB+</option><option>AB-</option>
+            <option>O+</option><option>O-</option>
+        </select><br>
+        <label>Quantité</label><input type="number" id="commande_quantite" min="1" required><br>
+        <label>Date prévue</label><input id="commande_date_prevue"><br>
+
+        <button type="submit">Enregistrer</button>
+        <button type="button" class="secondary" onclick="toggleForm('addCommandeForm')">Annuler</button>
+    </form>
+    </div>
+    </div>
+    <ul id="commandesList"></ul>
+</section>
+</div>
+    <section id="detailsModal" class="modal">
+    <div class="modal-box">
+        <button onclick="closeModal()">✖</button>
+        <div id="modalContent"></div>
+    </section>
+
+<script src="script.js"></script>
+</body>
+</html>
